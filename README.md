@@ -35,4 +35,26 @@ S3 버킷과 연동하여 비용 절감을 위해 사용합니다.
 
 
 ## 2. 클라이언트 적용
+## 사전 준비
+- FVM 기반 Flutter 3.35.4 (`.fvmrc` 참고)
+- 해당 Flutter 번들에 포함된 Dart SDK
+- S3 버킷과 CloudFront에 배포할 수 있는 자격이 설정된 AWS CLI
+
+## 로컬 환경 구성
+1) FVM으로 Flutter 설치: `fvm install`
+2) 의존성 설치: `fvm flutter pub get`
+3) 로컬 웹 실행 예시: `fvm flutter run -d chrome`
+
+## 웹 빌드
+1) 프로덕션 빌드 생성:
+   `fvm flutter build web`
+2) 결과물은 `build/web`에 생성됩니다.
+
+## AWS S3 + CloudFront 배포
+웹 빌드 결과(`build/web`)를 S3 버킷에 업로드하고 CloudFront로 서빙합니다.
+
+1) 웹 번들 빌드 완료 후 진행합니다.
+2) S3 동기화(버킷명: `sedaily-ai-nova`):
+3) 업로드 후 CloudFront 캐시 무효화:
+4) CloudFront 도메인(또는 커스텀 도메인)에서 최신 빌드를 확인합니다.
 
